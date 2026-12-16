@@ -1,0 +1,7 @@
+fastai
+torch
+torchvision
+scikit-learn
+matplotlib
+pandas
+pillow
