@@ -2,7 +2,7 @@ import random
 
 from fastai.vision.all import (
     CategoryBlock, DataBlock, ImageBlock, RandomSplitter, Resize,
-    get_image_files, parent_label,
+    aug_transforms, get_image_files, parent_label,
 )
 
 from src.config import (
@@ -11,15 +11,18 @@ from src.config import (
 
 
 def get_dls(limit=None, bs=BATCH_SIZE):
-    """limit: 개발용으로 이미지 N장만 쓸 때. 같은 limit이면 항상 같은 장들이 뽑혀요."""
     files = sorted(get_image_files(DATA_DIR))
     if limit:
         files = random.Random(SEED).sample(files, limit)
     dblock = DataBlock(
         blocks=(ImageBlock, CategoryBlock),
-        get_y=parent_label,                       # 폴더 이름이 라벨
+        get_y=parent_label,
         splitter=RandomSplitter(VALID_PCT, seed=SEED),
         item_tfms=Resize(IMG_SIZE),
+        batch_tfms=aug_transforms(
+            do_flip=True, flip_vert=True, max_rotate=15.0,
+            max_zoom=1.1, max_lighting=0.2, max_warp=0.0,
+        ),
     )
     return dblock.dataloaders(files, bs=bs, num_workers=NUM_WORKERS)
 
