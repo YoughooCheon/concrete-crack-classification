@@ -1,7 +1,7 @@
 import argparse
 import json
 
-from fastai.vision.all import load_learner
+from fastai.vision.all import Normalize, imagenet_stats, load_learner
 from sklearn.metrics import classification_report
 
 from src.config import MODEL_PATH, RESULTS_DIR
@@ -17,13 +17,14 @@ def parse_limit():
 
 def load_trained(limit=None):
     dls = get_dls(limit=limit)
+    dls.add_tfms([Normalize.from_stats(*imagenet_stats)], "after_batch")
     learn = load_learner(MODEL_PATH)
     learn.dls = dls
     return learn
 
 
 def get_valid_predictions(learn):
-    probs, targs = learn.get_preds()
+    probs, targs = learn.get_preds()          # whole validation set
     vocab = list(learn.dls.vocab)
     return {
         "paths": list(learn.dls.valid_ds.items),
