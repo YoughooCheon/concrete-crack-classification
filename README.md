@@ -189,9 +189,3 @@ Final run: Kaggle notebook, Tesla T4, 7 min 31 s.
 
 **Possible next steps:** validation grouped by source photograph or structure, hard-negative mining and stronger photometric augmentation, a precision–recall analysis for a high-recall operating point, Grad-CAM inspection, and segmentation to measure crack width.
 
-## Data credits
-
-- Özgenel, Ç. F. (2019). *Concrete Crack Images for Classification* (Version 2). Mendeley Data. https://doi.org/10.17632/5y9wdsg2zt.2
-- Dorafshan, S., Thomas, R. J., & Maguire, M. (2018). SDNET2018: An annotated image dataset for non-contact concrete crack detection using deep convolutional neural networks. *Data in Brief, 21*, 1664–1668. https://doi.org/10.1016/j.dib.2018.11.015
-
-Please follow the terms of use of both datasets.
