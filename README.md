@@ -19,17 +19,6 @@ The project shows a common pitfall: the model is almost perfect on a random vali
 
 `pp` = percentage points. 95 % Wilson intervals and the full discussion are in `results/summary.md` and the report.
 
-### Figures
-
-| | |
-|---|---|
-| ![Training curves](results/training_curves.png) | ![METU confusion matrix](results/confusion_matrix.png) |
-| Training and validation curves | Confusion matrix on METU validation |
-| ![METU errors](results/errors.png) | ![Correct examples](results/correct_examples.png) |
-| The 4 misclassified METU patches | Randomly selected correct predictions |
-| ![Missed cracks](results/external_missed_cracks.png) | ![False alarms](results/external_false_alarms.png) |
-| Most confident missed cracks on SDNET2018 | Most confident false alarms on SDNET2018 |
-
 ## Repository structure
 
 ```
